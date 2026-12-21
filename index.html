@@ -91,7 +91,11 @@
 }
 </script>
 
-<script src="assets.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" as="image" href="images/img0.webp" fetchpriority="high">
+<script src="assets.js" defer></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1107,6 +1111,7 @@ footer{background:var(--ink);}
           <div class="ci anim"><div class="ci-icon"><i class="fa-solid fa-hand-holding-heart"></i></div><div><h5>Give Online</h5><p>E-transfer to <a href="mailto:claportcolborne@gmail.com" style="color:var(--gold);font-weight:700;">claportcolborne@gmail.com</a><br><span style="font-size:13px;color:var(--muted);">Tax receipts available on request</span></p></div></div>
           <div class="map-ph" style="padding:0;overflow:hidden;position:relative;aspect-ratio:16/9;">
             <iframe
+              loading="lazy"
               src="https://www.google.com/maps?q=Christian+Life+Assembly,484+Barrick+Rd,Port+Colborne,ON+L3K+4B7&output=embed"
               style="width:100%;height:100%;border:0;display:block;"
               loading="lazy"
@@ -1810,6 +1815,7 @@ footer{background:var(--ink);}
         <div style="background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;">
           <div style="position:relative;padding-bottom:56.25%;height:0;">
             <iframe
+              loading="lazy"
               id="yt-live-iframe"
               src="https://www.youtube.com/embed/live_stream?channel=UCLprpsixwHt2X1jEaVMJXoQ"
               style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
@@ -1831,7 +1837,7 @@ footer{background:var(--ink);}
       <div id="panel-past" style="display:none;">
         <div style="background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;">
           <div style="position:relative;padding-bottom:56.25%;height:0;">
-            <iframe src="https://www.youtube.com/embed/videoseries?list=UULprpsixwHt2X1jEaVMJXoQ" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <iframe loading="lazy" src="https://www.youtube.com/embed/videoseries?list=UULprpsixwHt2X1jEaVMJXoQ" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div style="padding:16px 20px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
             <p style="font-size:13px;color:rgba(255,255,255,.55);">
