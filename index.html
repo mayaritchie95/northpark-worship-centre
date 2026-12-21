@@ -109,6 +109,10 @@ body{font-family:var(--font-b);color:var(--text);background:var(--white);-webkit
 
 /* ─── TOP BAR ─── */
 .topbar{background:var(--ink);text-align:center;padding:9px 16px;font-size:15px;font-weight:500;letter-spacing:0.2px;text-transform:none;color:#e8ede6;}
+.announce-bar{background:var(--gold);color:var(--ink);text-align:center;padding:10px 46px;font-size:15px;font-weight:600;letter-spacing:.2px;position:relative;}
+.announce-close{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;opacity:.6;padding:0 4px;}
+.announce-close:hover{opacity:1;}
+@media(max-width:600px){.announce-bar{font-size:13px;padding:10px 40px;}}
 .topbar span{font-weight:700;color:var(--gold-lt);}
 
 /* ─── NAV ─── */
@@ -539,9 +543,33 @@ footer{background:var(--ink);}
 
 .ui-card.clickable{cursor:pointer;}
 
+/* ── LEGAL / POLICY PAGES ── */
+.legal{max-width:860px;margin:0 auto;padding:0 48px;}
+.legal .legal-updated{font-size:14px;color:var(--muted);margin-bottom:28px;}
+.legal h3{font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;color:var(--ink);margin:34px 0 12px;}
+.legal h3:first-of-type{margin-top:0;}
+.legal p{font-size:16.5px;color:var(--text);line-height:1.8;margin-bottom:16px;}
+.legal ul{margin:0 0 16px 22px;padding:0;}
+.legal li{font-size:16.5px;color:var(--text);line-height:1.8;margin-bottom:8px;}
+.legal a{color:var(--gold);font-weight:600;text-decoration:none;}
+.legal a:hover{text-decoration:underline;}
+.footer-legal{border-top:1px solid rgba(255,255,255,.12);margin-top:4px;padding-top:16px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;}
+.footer-legal a{color:inherit;opacity:.8;text-decoration:none;font-size:13px;}
+.footer-legal a:hover{opacity:1;text-decoration:underline;}
+@media(max-width:600px){.legal{padding:0 20px;}}
 </style>
 </head>
 <body>
+
+<!-- ANNOUNCEMENT BANNER -->
+<div class="announce-bar" id="announceBar" onclick="go('events')">
+  Christmas Eve Service — Thursday, December 24 at 6:00 PM
+  <button class="announce-close" onclick="event.stopPropagation();dismissAnnounce()" aria-label="Dismiss announcement">&times;</button>
+</div>
+<script>
+  function dismissAnnounce(){var b=document.getElementById('announceBar');if(b)b.style.display='none';try{localStorage.setItem('npwc_hide_xmas24','1');}catch(e){}}
+  try{if(localStorage.getItem('npwc_hide_xmas24')==='1'){var _ab=document.getElementById('announceBar');if(_ab)_ab.style.display='none';}}catch(e){}
+</script>
 
 <!-- TOP BAR -->
 <div class="topbar"><span>Prayer</span> Sun 9:30–10 AM &nbsp;·&nbsp; <span>Sunday Worship</span> 10:30 AM–Noon &nbsp;·&nbsp; 484 Barrick Rd, Port Colborne &nbsp;·&nbsp; <span>905.834.4313</span></div>
@@ -2250,7 +2278,7 @@ document.addEventListener('DOMContentLoaded', function() {
   setInterval(checkIfLive, 5 * 60 * 1000);
 });
 
-const pages=['home','about','ministries','services','missions','sports','resources','giving','contact','calendar','pathfinders','kidspac','mens','womens','biblestudy','rooted','firstthings','daycamp','mission','leadership','beliefs','paoc','mcs','wednesday','worldmissions','homemissions','livestream','events'];
+const pages=['home','about','ministries','services','missions','sports','resources','giving','contact','calendar','pathfinders','kidspac','mens','womens','biblestudy','rooted','firstthings','daycamp','mission','leadership','beliefs','paoc','mcs','wednesday','worldmissions','homemissions','livestream','events','privacy','terms','accessibility'];
 
 // Prevent href="#" links from resetting the URL hash after go() sets it
 document.addEventListener('click', function(e){
@@ -2268,9 +2296,11 @@ function go(id, skipHistory){
     if(id==='calendar'&&window.renderCalendar)window.renderCalendar();
     if(id==='home') setTimeout(initAnims, 60);
     if(!skipHistory){
-      if(window.location.hash !== '#'+id){
-        history.pushState({page:id}, '', '#'+id);
-      }
+      try{
+        if(window.location.hash !== '#'+id){
+          history.pushState({page:id}, '', '#'+id);
+        }
+      }catch(e){}
     }
   }
 }
@@ -2287,7 +2317,7 @@ document.addEventListener('DOMContentLoaded', function(){
   if(pages.includes(initial) && initial !== 'home'){
     go(initial, true);
   } else {
-    history.replaceState({page:'home'}, '', '#home');
+    try{ history.replaceState({page:'home'}, '', '#home'); }catch(e){}
   }
 });
 
@@ -2565,6 +2595,90 @@ function initAnims() {
 </div>
 
 
+<!-- PRIVACY POLICY -->
+<div id="page-privacy" class="page">
+  <div class="page-hdr"><div class="page-hdr-inner"><p class="eyebrow anim">Legal</p><h1>Privacy<br><em>Policy</em></h1></div></div>
+  <section style="background:var(--parchment);"><div class="sec"><div class="legal">
+    <p class="legal-updated">Last updated: December 2026</p>
+    <p>NorthPark Worship Centre (Christian Life Assembly) ("NorthPark," "we," "us," or "our") respects your privacy. This policy explains what information we collect through this website, how we use it, and the choices you have.</p>
+    <h3>Information We Collect</h3>
+    <p>We only collect personal information that you choose to provide, such as when you contact us, submit a prayer request, register for an event or program, sign up for updates, or make a donation. This may include your name, email address, phone number, and any message you send us.</p>
+    <p>When you visit the site, our hosting provider may automatically record standard technical information such as your browser type, device, and pages visited. This is used only to keep the site secure and working properly.</p>
+    <h3>How We Use Your Information</h3>
+    <ul>
+      <li>To respond to your questions, prayer requests, and messages</li>
+      <li>To register you for events, programs, and ministries</li>
+      <li>To send you updates or newsletters you have asked to receive</li>
+      <li>To process and acknowledge donations</li>
+      <li>To operate, maintain, and improve the website</li>
+    </ul>
+    <h3>Online Giving</h3>
+    <p>Donations made through the site are handled by a trusted third-party payment provider. We do not collect or store your full payment card details on this website. Please review the provider's own privacy policy for details on how your payment information is handled.</p>
+    <h3>Third-Party Content</h3>
+    <p>Our site may include embedded content and links from third parties, such as YouTube video players, social media, and maps. These services may collect information about you according to their own privacy policies, which we do not control.</p>
+    <h3>Sharing of Information</h3>
+    <p>We do not sell or rent your personal information. We may share it with service providers who help us operate the church and this website, or where required to do so by law.</p>
+    <h3>Retention &amp; Security</h3>
+    <p>We keep personal information only as long as needed for the purposes described above, and we take reasonable steps to protect it. No method of transmission over the internet is completely secure, however, and we cannot guarantee absolute security.</p>
+    <h3>Your Choices</h3>
+    <p>You may unsubscribe from our emails at any time, and you may ask us to access, correct, or delete the personal information we hold about you. To make a request, contact us using the details below.</p>
+    <h3>Children's Privacy</h3>
+    <p>We do not knowingly collect personal information from children without the consent of a parent or guardian. If you believe a child has provided us information, please contact us and we will remove it.</p>
+    <h3>Changes to This Policy</h3>
+    <p>We may update this policy from time to time. Any changes will be posted on this page with a revised date.</p>
+    <h3>Contact Us</h3>
+    <p>NorthPark Worship Centre · 484 Barrick Rd, Port Colborne, ON L3K 4B7 · <a href="tel:9058344313">905.834.4313</a> · <a href="mailto:claportcolborne@gmail.com">claportcolborne@gmail.com</a></p>
+  </div></div></section>
+</div>
+
+<!-- TERMS OF USE -->
+<div id="page-terms" class="page">
+  <div class="page-hdr"><div class="page-hdr-inner"><p class="eyebrow anim">Legal</p><h1>Terms<br><em>of Use</em></h1></div></div>
+  <section style="background:var(--parchment);"><div class="sec"><div class="legal">
+    <p class="legal-updated">Last updated: December 2026</p>
+    <p>These Terms of Use govern your use of the NorthPark Worship Centre website. By using this site, you agree to these terms. If you do not agree, please do not use the site.</p>
+    <h3>Use of the Site</h3>
+    <p>You agree to use this website for lawful purposes only and not to misuse it, interfere with its operation, or attempt to gain unauthorized access to any part of it.</p>
+    <h3>Intellectual Property</h3>
+    <p>Unless otherwise noted, the content on this site — including text, images, logos, and sermon media — belongs to NorthPark Worship Centre and may not be copied or reused for commercial purposes without permission. You are welcome to share links to our pages and content for personal, non-commercial use.</p>
+    <h3>Services &amp; Media</h3>
+    <p>Our worship services and events may be photographed, recorded, or livestreamed, and those who attend may appear in the recordings. If you have concerns about appearing in our media, please speak with a member of our team.</p>
+    <h3>External Links</h3>
+    <p>This site may link to third-party websites for your convenience. We are not responsible for the content, policies, or practices of those sites.</p>
+    <h3>Donations</h3>
+    <p>Donations made through the site are processed by a third-party provider. If you have any questions about a gift, please contact the church office.</p>
+    <h3>Disclaimer</h3>
+    <p>This website is provided "as is." While we aim to keep information accurate and current, we make no warranties that the site will be error-free or always available.</p>
+    <h3>Limitation of Liability</h3>
+    <p>To the extent permitted by law, NorthPark Worship Centre is not liable for any loss or damage arising from your use of this website.</p>
+    <h3>Governing Law</h3>
+    <p>These terms are governed by the laws of the Province of Ontario and the laws of Canada that apply there.</p>
+    <h3>Changes</h3>
+    <p>We may update these terms from time to time. Continued use of the site means you accept the current version.</p>
+    <h3>Contact Us</h3>
+    <p>NorthPark Worship Centre · 484 Barrick Rd, Port Colborne, ON L3K 4B7 · <a href="tel:9058344313">905.834.4313</a> · <a href="mailto:claportcolborne@gmail.com">claportcolborne@gmail.com</a></p>
+  </div></div></section>
+</div>
+
+<!-- ACCESSIBILITY -->
+<div id="page-accessibility" class="page">
+  <div class="page-hdr"><div class="page-hdr-inner"><p class="eyebrow anim">Legal</p><h1>Accessibility<br><em>Statement</em></h1></div></div>
+  <section style="background:var(--parchment);"><div class="sec"><div class="legal">
+    <p class="legal-updated">Last updated: December 2026</p>
+    <p>NorthPark Worship Centre is committed to making our church and this website welcoming and accessible to everyone, including people with disabilities.</p>
+    <h3>Our Commitment</h3>
+    <p>In keeping with the Accessibility for Ontarians with Disabilities Act (AODA) and its Integrated Accessibility Standards, we strive to provide our information, programs, and services in a way that respects the dignity and independence of people with disabilities.</p>
+    <h3>Website Accessibility</h3>
+    <p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. Steps we have taken include readable text and colour contrast, clear navigation, keyboard-accessible menus, descriptive text for images, and a layout that adapts to phones, tablets, and computers.</p>
+    <h3>Ongoing Effort</h3>
+    <p>Accessibility is an ongoing effort. Some older content or third-party features (such as embedded videos or maps) may not yet fully meet these standards, and we continue to work on improvements.</p>
+    <h3>Accessible Formats &amp; Feedback</h3>
+    <p>If you need information from this site in another format, or if you experience any difficulty using it, please let us know and we will do our best to help. We welcome your feedback on the accessibility of our website and our church.</p>
+    <h3>Contact Us</h3>
+    <p>NorthPark Worship Centre · 484 Barrick Rd, Port Colborne, ON L3K 4B7 · <a href="tel:9058344313">905.834.4313</a> · <a href="mailto:claportcolborne@gmail.com">claportcolborne@gmail.com</a></p>
+  </div></div></section>
+</div>
+
 <footer>
   <div class="footer-top">
     <div>
@@ -2583,6 +2697,11 @@ function initAnims() {
     <div class="fc"><h4>About</h4><a href="#" onclick="go('about')">About Us</a><a href="#" onclick="go('about')">Mission &amp; Vision</a><a href="#" onclick="go('about')">What We Believe</a><a href="#" onclick="go('about')">Leadership Team</a><a href="#" onclick="go('about')">PAOC</a><a href="#" onclick="go('about')">MCS College Hub</a></div>
     <div class="fc"><h4>Ministries</h4><a href="#" onclick="go('ministries')">Pathfinders Youth</a><a href="#" onclick="go('ministries')">Kids Club</a><a href="#" onclick="go('ministries')">Men With a Purpose</a><a href="#" onclick="go('ministries')">Women on Mission</a><a href="#" onclick="go('ministries')">Life Group Bible Study</a><a href="#" onclick="go('ministries')">Day Camp</a></div>
     <div class="fc"><h4>Connect</h4><a href="#" onclick="go('services')">Sunday Service</a><a href="#" onclick="go('missions')">Missions</a><a href="#" onclick="go('sports')">Sports</a><a href="#" onclick="go('livestream')">Sermons</a><a href="#" onclick="go('resources')">Resources</a><a href="#" onclick="go('livestream')">Watch Live</a><a href="#" onclick="go('calendar')">Calendar</a><a href="#" onclick="go('events')">Upcoming Events</a><a href="#" onclick="go('giving')">Give</a><a href="#" onclick="go('contact')">Contact</a></div>
+  </div>
+  <div class="footer-legal">
+    <a href="#" onclick="go('privacy')">Privacy Policy</a>
+    <a href="#" onclick="go('terms')">Terms of Use</a>
+    <a href="#" onclick="go('accessibility')">Accessibility</a>
   </div>
   <div class="footer-bot">© 2025 NorthPark Worship Centre (Christian Life Assembly) · 484 Barrick Rd, Port Colborne ON L3K 4B7 · <a href="tel:9058344313">905.834.4313</a> · <a href="mailto:claportcolborne@gmail.com">claportcolborne@gmail.com</a></div>
 </footer></body>
