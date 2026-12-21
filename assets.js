@@ -30,40 +30,57 @@ window.NP_ASSETS = {
   "IMG26": "images/img26.webp",
 };
 
-/* Swap in images from NP_ASSETS */
+/* Swap in images from NP_ASSETS — hero + logo load immediately, everything else lazy-loads when it scrolls near view */
 (function(){
-  function applyAssets(){
-    // <img data-img="IMGx">
-    document.querySelectorAll('img[data-img]').forEach(function(el){
-      var k = el.getAttribute('data-img');
-      if(window.NP_ASSETS[k]) el.src = window.NP_ASSETS[k];
-    });
-    // elements with data-bg="IMGx" (background images)
-    document.querySelectorAll('[data-bg]').forEach(function(el){
-      var k = el.getAttribute('data-bg');
-      if(window.NP_ASSETS[k]){
-        var overlay = el.getAttribute('data-bg-overlay') || '';
-        // Apply dark overlays for text legibility based on element type
-        if(!overlay){
-          if(el.classList.contains('slide-bg')){
-            overlay = 'linear-gradient(90deg,rgba(9,18,30,0.82) 0%,rgba(9,18,30,0.55) 45%,rgba(9,18,30,0.25) 100%)';
-          } else if(el.classList.contains('tile-bg')){
-            overlay = 'linear-gradient(180deg,rgba(9,18,30,0.15) 0%,rgba(9,18,30,0.70) 100%)';
-          } else if(el.classList.contains('page-hdr')){
-            overlay = 'linear-gradient(rgba(5,12,22,0.72),rgba(5,12,22,0.72))';
-          }
-        }
-        el.style.backgroundImage = overlay
-          ? overlay + ',url(' + window.NP_ASSETS[k] + ')'
-          : 'url(' + window.NP_ASSETS[k] + ')';
-        el.style.backgroundSize = 'cover';
-        el.style.backgroundPosition = 'center';
+  var A = window.NP_ASSETS || {};
+  function applyImg(el){
+    var k = el.getAttribute('data-img');
+    if(k && A[k] && !el.dataset.npDone){ el.dataset.npDone = '1'; el.src = A[k]; }
+  }
+  function applyBg(el){
+    var k = el.getAttribute('data-bg');
+    if(!k || !A[k] || el.dataset.npDone) return;
+    el.dataset.npDone = '1';
+    var overlay = el.getAttribute('data-bg-overlay') || '';
+    if(!overlay){
+      if(el.classList.contains('slide-bg')){
+        overlay = 'linear-gradient(90deg,rgba(9,18,30,0.82) 0%,rgba(9,18,30,0.55) 45%,rgba(9,18,30,0.25) 100%)';
+      } else if(el.classList.contains('tile-bg')){
+        overlay = 'linear-gradient(180deg,rgba(9,18,30,0.15) 0%,rgba(9,18,30,0.70) 100%)';
+      } else if(el.classList.contains('page-hdr')){
+        overlay = 'linear-gradient(rgba(5,12,22,0.72),rgba(5,12,22,0.72))';
       }
+    }
+    el.style.backgroundImage = overlay ? overlay + ',url(' + A[k] + ')' : 'url(' + A[k] + ')';
+    el.style.backgroundSize = 'cover';
+    el.style.backgroundPosition = 'center';
+  }
+  function run(){
+    // Load the hero slides and logo right away (above the fold)
+    document.querySelectorAll('[data-bg].slide-bg').forEach(applyBg);
+    document.querySelectorAll('img[data-img]').forEach(function(el){
+      if(el.getAttribute('data-img') === 'LOGO') applyImg(el);
     });
+    // Lazy-load the rest as they approach the viewport
+    var rest = [].slice.call(document.querySelectorAll('[data-bg]:not([data-np-done]), img[data-img]:not([data-np-done])'));
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries, obs){
+        entries.forEach(function(e){
+          if(e.isIntersecting){
+            var t = e.target;
+            if(t.hasAttribute('data-bg')) applyBg(t); else applyImg(t);
+            obs.unobserve(t);
+          }
+        });
+      }, {rootMargin: '400px 0px'});
+      rest.forEach(function(el){ io.observe(el); });
+    } else {
+      rest.forEach(function(el){ if(el.hasAttribute('data-bg')) applyBg(el); else applyImg(el); });
+    }
   }
   if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', applyAssets);
+    document.addEventListener('DOMContentLoaded', run);
   } else {
-    applyAssets();
+    run();
   }
 })();
